@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать — {{ book.title }}{% endblock %}
+
+{% block content %}
+    <h2 style="margin-bottom: 20px;">Редактировать книгу</h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label for="title">Название *</label>
+            <input type="text" id="title" name="title" value="{{ book.title }}" required>
+        </div>
+        <div class="form-group">
+            <label for="author">Автор *</label>
+            <input type="text" id="author" name="author" value="{{ book.author }}" required>
+        </div>
+        <div class="form-group">
+            <label for="year">Год издания</label>
+            <input type="number" id="year" name="year" value="{{ book.year or '' }}" min="1000" max="2100">
+        </div>
+        <div class="form-group">
+            <label for="genre">Жанр</label>
+            <input type="text" id="genre" name="genre" value="{{ book.genre }}">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+{% endblock %}
